@@ -146,64 +146,36 @@
 \end{frame}
 }
 
-% =========================================================
-% TABLE OF CONTENTS
-% =========================================================
-
-\begin{frame}{Overview}
-
-    \tableofcontents
-
-\end{frame}
 
 
 % =========================================================
 % SECTION 1: LIMIT ORDER BOOK ANALYSIS
 % =========================================================
 
-\section{Limit Order Book Analysis}
-
-\begin{frame}{Data Overview}
-
-    \begin{block}{Dataset}
-        We analyze Level 1 and Level 2 trades-and-quotes
-        (TAQ) data for Apple Inc. (AAPL).
-    \end{block}
-
-    \begin{itemize}
-        \item Sample period: March 2--13, 2020.
-        \item Number of trading sessions: 10.
-        \item Total number of market events: 36,682,365.
-    \end{itemize}
-
-    \vspace{0.2cm}
-
-    \begin{table}
-        \centering
-        \small
-        \begin{tabular}{lrr}
-            \hline
-            \textbf{Event Type} & \textbf{Events} & \textbf{Share} \\
-            \hline
-            Delete/Cancel (D/X) & 16,794,208 & 45.78\% \\
-            Add Order (A)      & 16,311,708 & 44.47\% \\
-            Trade (P)          & 2,074,462  & 5.66\% \\
-            Execution (E/C)    & 1,501,977  & 4.09\% \\
-            Book Clear (R)     & 10         & $<0.01$\% \\
-            \hline
-            Total              & 36,682,365 & 100\% \\
-            \hline
-        \end{tabular}
-    \end{table}
+\begin{frame}
+  \centering
+  Limit Order Book Analysis
 
 \end{frame}
 
+% =========================================================
+% Data
+% =========================================================
+
+\begin{frame}{Limit Order Book Analysis}
+
+
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
 
 % =========================================================
 % MARKET EVENT DISTRIBUTION
 % =========================================================
 
-\begin{frame}{Distribution of Market Events}
+\begin{frame}{Limit Order Book Analysis}
 
     % \IfFileExists{report.pdf}{%
     % \begin{figure}
@@ -234,7 +206,7 @@
 % ORDER TERMINATION AND EXECUTION
 % =========================================================
 
-\begin{frame}{Order Termination and Execution}
+\begin{frame}{Limit Order Book Analysis}
 
     \begin{columns}[T,onlytextwidth]
 
@@ -300,8 +272,28 @@
 
 \begin{frame}{Distribution of Order Lifetimes}
 
+\begin{figure}
+    \centering
 
+    % Panel A: Time to Termination
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{pics/dist_term.png}
+        \caption{Time to Termination}
+        \label{fig:time_termination}
+\end{subfigure}
+    \hfill
+    % Panel B: Time to Execution
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{pics/dist_exec.png}
+        \caption{Time to Execution}
+        \label{fig:time_execution}
+    \end{subfigure}
 
+    \caption{Distribution of Order Termination and Execution Times}
+    \label{fig:order_time_distribution}
+\end{figure}
 \end{frame}
 
 
@@ -374,7 +366,7 @@
     \begin{itemize}
         \item Historically used to standardize trading units.
         \item Improved operational efficiency.
-        \item Commonly associated with institutional trading.
+        % \item Commonly associated with institutional trading.
     \end{itemize}
 
     \begin{block}{Odd Lots}
@@ -386,8 +378,8 @@
         \item Facilitates participation by smaller investors.
         \item Reduces the capital required to purchase
         high-priced stocks.
-        \item Electronic trading has reduced the operational
-        barriers associated with smaller orders.
+        % \item Electronic trading has reduced the operational
+        % barriers associated with smaller orders.
     \end{itemize}
 
 \end{frame}
@@ -403,19 +395,13 @@
 
         \begin{column}{0.60\textwidth}
 
-            % \begin{figure}
-            %     \centering
-
-            %     \includegraphics[
-            %         page=5,
-            %         trim=142.20bp 524.56bp 142.19bp 72bp,
-            %         clip,
-            %         width=\linewidth
-            %     ]{report.pdf}
-
-            %     \caption{Share of Submitted Dollar Value
-            %     by Order Size}
-            % \end{figure}
+          \begin{figure}
+             \centering
+            \includegraphics[width=\linewidth]{pics/aapl_orders.png}
+          \caption{AAPL shares of submitted dollar value by order size}
+          \label{fig:}
+          \end{figure}
+          
 
         \end{column}
 
@@ -442,6 +428,27 @@
 
 \end{frame}
 
+\begin{frame}{Limit Order Book Analysis}
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=\linewidth]{pics/orders_per_hour.png}
+  \caption{Orders submitted per hour}
+  \end{figure}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Limit Order Book Analysis}
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=\linewidth]{pics/acf_aapl.png}
+  \caption{Autocorrelation of AAPL trades}
+  \end{figure}
+
+\end{frame}
 
 % =========================================================
 % SECTION 2: BAR SAMPLING
@@ -452,9 +459,7 @@
 \begin{frame}{Introduction to Bar Sampling}
 
     \begin{block}{Purpose of Bar Sampling}
-        Bar sampling transforms irregularly spaced
-        transactions into a structured series of
-        observations.
+    Bar sampling in market microstructure replaces fixed chronological intervals (time bars) with activity- and information-driven thresholds to align financial data
     \end{block}
 
     Each observation summarizes:
@@ -465,14 +470,14 @@
         (\text{Open, High, Low, Close, Volume})
     \]
 
-    \begin{itemize}
-        \item Makes large high-frequency datasets manageable.
-        \item Facilitates statistical analysis and modeling.
-        \item Allows sampling according to market activity
-        rather than exclusively chronological time.
-        \item May reduce the irregular clustering of
-        information across observations.
-    \end{itemize}
+    % \begin{itemize}
+    %     \item Makes large high-frequency datasets manageable.
+    %     \item Facilitates statistical analysis and modeling.
+    %     \item Allows sampling according to market activity
+    %     rather than exclusively chronological time.
+    %     \item May reduce the irregular clustering of
+    %     information across observations.
+    % \end{itemize}
 
     \begin{alertblock}{Research Question}
         Which sampling methods consistently generate
@@ -481,6 +486,16 @@
     \end{alertblock}
 
 \end{frame}
+
+\begin{frame}
+  \centering
+  Bar Sampling
+
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
 
 
 % =========================================================
@@ -527,93 +542,6 @@
         \end{tabular}
 
     \end{table}
-
-\end{frame}
-
-
-% =========================================================
-% STANDARD BAR CONSTRUCTION
-% =========================================================
-
-\begin{frame}{Standard Bar Construction}
-
-    Let $v_i$ denote transaction volume, $p_i$ transaction
-    price, and $n$ the number of transactions.
-
-    \begin{block}{Tick Bars}
-
-        \[
-            n \geq h_{\mathrm{tick}}
-        \]
-
-    \end{block}
-
-    \begin{block}{Volume Bars}
-
-        \[
-            \sum_{i=1}^{n} v_i
-            \geq h_{\mathrm{volume}}
-        \]
-
-    \end{block}
-
-    \begin{block}{Dollar Bars}
-
-        \[
-            \sum_{i=1}^{n} p_i v_i
-            \geq h_{\mathrm{dollar}}
-        \]
-
-    \end{block}
-
-    A bar closes once its corresponding sampling
-    threshold $h$ is reached.
-
-\end{frame}
-
-
-% =========================================================
-% THRESHOLD CALIBRATION
-% =========================================================
-
-\begin{frame}{Sampling Threshold Calibration}
-
-    \begin{itemize}
-        \item Sample: 1,996,219 transactions during
-        regular trading hours across 10 trading sessions.
-        \item Target: 500 bars per trading day.
-        \item Initial activity-based thresholds are calibrated
-        using transactions with known aggressor direction.
-    \end{itemize}
-
-    Let $\overline{A}$ denote average daily activity.
-
-    \[
-        h^{*} = \frac{\overline{A}}{500}
-    \]
-
-    For example, the average number of eligible trades
-    per day is approximately 144,503.
-
-    \[
-        h_{\mathrm{tick}}^{*}
-        =
-        \frac{144,503}{500}
-        \approx 289
-    \]
-
-    Alternative thresholds are constructed using:
-
-    \[
-        \mathcal{H}
-        =
-        \left\{
-            \frac{1}{2}h^{*},
-            h^{*},
-            2h^{*},
-            4h^{*}
-        \right\}
-    \]
 
 \end{frame}
 
@@ -754,18 +682,12 @@
 
         \[
             \text{Standard Volume}
-            =
-            600+400
-            =
-            1,000
+            = 600+400 = 1,000
         \]
 
         \[
             \text{Volume Imbalance}
-            =
-            600-400
-            =
-            200
+            = 600-400 = 200
         \]
 
     \end{exampleblock}
@@ -787,15 +709,13 @@
         \begin{column}{0.63\textwidth}
 
             \centering
+            \begin{figure}
+               \centering
+              \includegraphics[width=\linewidth]{pics/bar_imbalances.png}
+            \caption{Bar Count Calibration for Apple}
+            \end{figure}
+            
 
-            % \includegraphics[
-            %     page=7,
-            %     trim=118.80bp 173.01bp 118.80bp 352.41bp,
-            %     clip,
-            %     width=\linewidth,
-            %     height=0.72\textheight,
-            %     keepaspectratio
-            % ]{report.pdf}
 
         \end{column}
 
@@ -969,14 +889,15 @@
         relative sampling instability:
     \end{itemize}
 
-    \[
-        CV
-        =
-        \frac{\sigma_{\text{daily bars}}}
-             {\mu_{\text{daily bars}}}
-    \]
 
+    \begin{figure}
+       \centering
+      \includegraphics[width=0.8\linewidth]{pics/imbalance_sensitivity.png}
+    \caption{Tick Imbalance Bar Sensitivity for AAPL}
+    \end{figure}
+    
 \end{frame}
+
 
 
 % =========================================================
@@ -1030,58 +951,6 @@
 \end{frame}
 
 
-% =========================================================
-% VARIANCE RATIO
-% =========================================================
-
-\begin{frame}{Variance Ratio}
-
-    The variance ratio compares the variance of
-    aggregated returns with the variance of
-    individual-period returns.
-
-    \[
-        \boxed{
-            VR(q)
-            =
-            \frac{
-                \operatorname{Var}
-                \left(
-                    \sum_{j=0}^{q-1}r_{t-j}
-                \right)
-            }{
-                q\operatorname{Var}(r_t)
-            }
-        }
-    \]
-
-    Under covariance stationarity:
-
-    \[
-        VR(q)
-        =
-        1+
-        2\sum_{k=1}^{q-1}
-        \left(1-\frac{k}{q}\right)\rho_k
-    \]
-
-    \begin{block}{Interpretation}
-
-        \[
-            \begin{cases}
-                VR(q)=1,
-                & \text{Consistent with uncorrelated increments},\\
-                VR(q)>1,
-                & \text{Positive weighted serial dependence},\\
-                VR(q)<1,
-                & \text{Negative weighted serial dependence}.
-            \end{cases}
-        \]
-
-    \end{block}
-
-\end{frame}
-
 
 % =========================================================
 % STATISTICAL COMPARISON PLOT
@@ -1094,8 +963,11 @@
         \begin{column}{0.64\textwidth}
 
             \centering
-
-
+            \begin{figure}
+               \centering
+              \includegraphics[width=\linewidth]{pics/statistical_properties_bars.png}
+            \caption{Statistical properties of bar types for AAPL}
+            \end{figure}
 
         \end{column}
 
@@ -1156,15 +1028,23 @@
 
     \end{block}
 
-    \begin{alertblock}{Imbalance Sampling}
-
-        Adaptive imbalance bars are highly sensitive
-        to expected bar length and may require
-        additional parameter calibration.
-
-    \end{alertblock}
+    % \begin{alertblock}{Imbalance Sampling}
+    %
+    %     Adaptive imbalance bars are highly sensitive
+    %     to expected bar length and may require
+    %     additional parameter calibration.
+    %
+    % \end{alertblock}
 
 \end{frame}
+
+\begin{frame}
+  \centering
+  Empirical Methods
+
+\end{frame}
+
+%%% -------------------------------------------------------
 
 
 % =========================================================
@@ -1307,149 +1187,12 @@
 \end{frame}
 
 
-% =========================================================
-% KYLE LAMBDA DERIVATION I
-% =========================================================
-
-\begin{frame}{Kyle's Lambda: OLS Derivation}
-
-    The ordinary least squares estimator minimizes
-    the residual sum of squares:
-
-    \[
-        \min_{\alpha,\lambda}
-        RSS(\alpha,\lambda)
-        =
-        \sum_{t=1}^{T}
-        \left(
-            \Delta P_t-\alpha-\lambda Q_t
-        \right)^2
-    \]
-
-    Taking the first-order conditions:
-
-    \[
-        \frac{\partial RSS}{\partial\alpha}
-        =
-        -2\sum_{t=1}^{T}
-        \left(
-            \Delta P_t-\alpha-\lambda Q_t
-        \right)
-        =
-        0
-    \]
-
-    \[
-        \frac{\partial RSS}{\partial\lambda}
-        =
-        -2\sum_{t=1}^{T}
-        Q_t
-        \left(
-            \Delta P_t-\alpha-\lambda Q_t
-        \right)
-        =
-        0
-    \]
-
-    Solving the first condition for $\alpha$:
-
-    \[
-        \boxed{
-            \widehat{\alpha}
-            =
-            \overline{\Delta P}
-            -
-            \widehat{\lambda}\overline{Q}
-        }
-    \]
-
-\end{frame}
-
-
-% =========================================================
-% KYLE LAMBDA DERIVATION II
-% =========================================================
-
-\begin{frame}{Kyle's Lambda: OLS Derivation}
-
-    Substituting the intercept estimator into
-    the second first-order condition:
-
-    \[
-        \sum_{t=1}^{T}
-        Q_t
-        \left[
-            (\Delta P_t-\overline{\Delta P})
-            -
-            \widehat{\lambda}(Q_t-\overline{Q})
-        \right]
-        =
-        0
-    \]
-
-    Rearranging:
-
-    \[
-        \widehat{\lambda}
-        \sum_{t=1}^{T}
-        (Q_t-\overline{Q})^2
-        =
-        \sum_{t=1}^{T}
-        (Q_t-\overline{Q})
-        (\Delta P_t-\overline{\Delta P})
-    \]
-
-    Therefore:
-
-    \[
-        \boxed{
-            \widehat{\lambda}
-            =
-            \frac{
-                \displaystyle\sum_{t=1}^{T}
-                (Q_t-\overline{Q})
-                (\Delta P_t-\overline{\Delta P})
-            }{
-                \displaystyle\sum_{t=1}^{T}
-                (Q_t-\overline{Q})^2
-            }
-        }
-    \]
-
-    Equivalently,
-
-    \[
-        \boxed{
-            \widehat{\lambda}
-            =
-            \frac{
-                \widehat{\operatorname{Cov}}(\Delta P_t,Q_t)
-            }{
-                \widehat{\operatorname{Var}}(Q_t)
-            }
-        }
-    \]
-
-\end{frame}
-
 
 % =========================================================
 % KYLE LAMBDA INTERPRETATION
 % =========================================================
 
 \begin{frame}{Kyle's Lambda: Economic Interpretation}
-
-    Kyle's $\lambda$ measures the estimated marginal
-    price impact of an additional unit of signed
-    order flow.
-
-    \[
-        \lambda
-        =
-        \frac{\partial
-        \mathbb{E}[\Delta P_t\mid Q_t]}
-        {\partial Q_t}
-    \]
 
     Market depth can therefore be expressed as:
 
@@ -1494,6 +1237,39 @@
 
 \end{frame}
 
+\begin{frame}{Empirical Methods}
+
+    \begin{columns}[c,onlytextwidth]
+
+        \begin{column}{0.64\textwidth}
+
+            \centering
+            \begin{figure}
+               \centering
+              \includegraphics[width=\linewidth]{pics/kyle_lambda.png}
+            \caption{Kyle's Lambda and Price Movement}
+            \end{figure}
+
+        \end{column}
+
+        \begin{column}{0.33\textwidth}
+
+            \small
+
+            \begin{itemize}
+              \item Kyle's $\lambda$ is the rolling price impact of volume over the last 20 bars. A higher value means each unit of volume moved the price more, so the book was thinner.
+
+              \item Impact rose through the early afternoon, late-day decline in price did not come with higher impact.
+
+            \end{itemize}
+
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+
 
 % =========================================================
 % AMIHUD ILLIQUIDITY
@@ -1528,9 +1304,9 @@
 
     \end{block}
 
-    The underlying principle is that a liquid market
-    should accommodate substantial trading volume
-    without experiencing disproportionate price movements.
+    % The underlying principle is that a liquid market
+    % should accommodate substantial trading volume
+    % without experiencing disproportionate price movements.
 
 \end{frame}
 
@@ -1591,40 +1367,40 @@
 % AMIHUD SCALING AND INTERPRETATION
 % =========================================================
 
-\begin{frame}{Amihud Illiquidity: Interpretation}
+\begin{frame}{Empirical Methods}
 
-    Dollar volume can be expressed in millions
-    of dollars:
+    \begin{columns}[c,onlytextwidth]
 
-    \[
-        DV_t^{(M)}
-        =
-        \frac{DV_t}{10^6}
-    \]
+        \begin{column}{0.64\textwidth}
 
-    Consequently, the scaled Amihud ratio becomes:
+            \centering
+            \begin{figure}
+               \centering
+              \includegraphics[width=\linewidth]{pics/amihuf_illiquidity.png}
+            \caption{Amihud illiquidity vs Kyle Lambda}
+            \end{figure}
 
-    \[
-        \boxed{
-            ILLIQ_t^{(M)}
-            =
-            \frac{|r_t|}{DV_t^{(M)}}
-            =
-            10^6\frac{|r_t|}{DV_t}
-        }
-    \]
+        \end{column}
 
-    \begin{itemize}
-        \item A larger ratio indicates greater absolute
-        price movements per unit of dollar volume.
+        \begin{column}{0.33\textwidth}
 
-        \item A smaller ratio indicates that the market
-        can accommodate trading activity with relatively
-        modest price movements.
+            \small
 
-        \item Unlike Kyle's $\lambda$, the Amihud ratio
-        does not require trade classification.
-    \end{itemize}
+            \begin{itemize}
+              \item A larger ratio indicates greater absolute
+              price movements per unit of dollar volume.
+
+              \item A smaller ratio indicates that the market
+              can accommodate trading activity with relatively
+              modest price movements.
+
+              \item Unlike Kyle's $\lambda$, the Amihud ratio
+              does not require trade classification.
+            \end{itemize}
+
+        \end{column}
+
+    \end{columns}
 
 \end{frame}
 
@@ -1673,61 +1449,6 @@
 
 
 % =========================================================
-% OFI DERIVATION
-% =========================================================
-
-\begin{frame}{Order Flow Imbalance: Derivation}
-
-    Normalized trade-based order flow imbalance
-    is defined as:
-
-    \[
-        OFI_t
-        =
-        \frac{V_t^{+}-V_t^{-}}
-             {V_t^{+}+V_t^{-}}
-    \]
-
-    Aggregate signed order flow is given by:
-
-    \[
-        V_t^{+}-V_t^{-}
-        =
-        \sum_{i=1}^{N_t}
-        \epsilon_{t,i}V_{t,i}
-    \]
-
-    Total classified trading volume is given by:
-
-    \[
-        V_t^{+}+V_t^{-}
-        =
-        \sum_{i=1}^{N_t}V_{t,i}
-    \]
-
-    Substituting these expressions yields:
-
-    \[
-        \boxed{
-            OFI_t
-            =
-            \frac{
-                \displaystyle\sum_{i=1}^{N_t}
-                \epsilon_{t,i}V_{t,i}
-            }{
-                \displaystyle\sum_{i=1}^{N_t}V_{t,i}
-            }
-        }
-    \]
-
-    \[
-        -1\leq OFI_t\leq 1
-    \]
-
-\end{frame}
-
-
-% =========================================================
 % OFI INTERPRETATION
 % =========================================================
 
@@ -1765,8 +1486,6 @@
 
     \end{exampleblock}
 
-    The absolute magnitude $|OFI_t|$ measures
-    the degree of directional trading imbalance.
 
 \end{frame}
 
@@ -1801,8 +1520,6 @@
         =
         \alpha+\lambda_tQ_t+u_t
     \]
-
-    yields:
 
     \[
         \boxed{
@@ -1866,75 +1583,20 @@
 \end{frame}
 
 
-% =========================================================
-% COMPARISON OF LIQUIDITY MEASURES
-% =========================================================
+\begin{frame}
 
-\begin{frame}{Comparison of Trade-Based Liquidity Measures}
+  \begin{figure}
+     \centering
+    \includegraphics[width=\linewidth]{}
+  \caption{}
+  \end{figure}
+  
 
-    \scriptsize
-
-    \begin{table}
-        \centering
-
-        \begin{tabular}{
-            l
-            p{0.23\textwidth}
-            p{0.23\textwidth}
-            p{0.23\textwidth}
-        }
-
-            \hline
-
-            \textbf{Feature}
-            & \textbf{Kyle's $\lambda$}
-            & \textbf{Amihud}
-            & \textbf{OFI} \\
-
-            \hline
-
-            Dimension
-            & Price impact
-            & Price impact relative to dollar volume
-            & Directional trading pressure \\[0.2cm]
-
-            Trade Direction
-            & Required
-            & Not required
-            & Required \\[0.2cm]
-
-            Volume
-            & Signed volume
-            & Dollar volume
-            & Signed and total classified volume \\[0.2cm]
-
-            Price Changes
-            & Required for estimation
-            & Required
-            & Indirectly used by the tick rule \\[0.2cm]
-
-            Interpretation
-            & Higher positive values imply lower depth
-            & Higher values imply greater illiquidity
-            & Positive values indicate buying pressure \\
-
-            \hline
-
-        \end{tabular}
-
-    \end{table}
-
-    \vspace{0.3cm}
-
-    \begin{block}{Complementary Information}
-
-        These measures capture different aspects of
-        trading activity and should be analyzed jointly
-        rather than treated as interchangeable measures.
-
-    \end{block}
 
 \end{frame}
+
+%%% -------------------------------------------------------
+
 
 
 % =========================================================
@@ -1945,29 +1607,6 @@
 
 \begin{frame}{Conclusion}
 
-    \begin{block}{Limit Order Book Analysis}
-
-        \begin{itemize}
-            \item Market activity is dominated by
-            order additions and cancellations.
-            \item Order lifetimes exhibit considerable
-            right-skewness.
-        \end{itemize}
-
-    \end{block}
-
-    \begin{block}{Bar Sampling}
-
-        \begin{itemize}
-            \item Activity-based bars successfully
-            approximate the target sampling frequency.
-            \item Dollar bars exhibit relatively
-            favorable empirical properties.
-            \item Imbalance bars are highly sensitive
-            to parameter selection.
-        \end{itemize}
-
-    \end{block}
 
     \begin{block}{Trade-Based Liquidity Features}
 
