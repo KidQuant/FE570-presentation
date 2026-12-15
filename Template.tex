@@ -1051,92 +1051,23 @@
 % SECTION 3: EMPIRICAL PROPERTIES
 % =========================================================
 
-\section{Empirical Properties}
 
-% The report contains a Trade Classification subsection
-% heading but does not provide its empirical results.
-% This frame therefore introduces only the trade direction
-% used in the subsequent liquidity estimators.
-
-\subsection{Trade Classification}
-
-\begin{frame}{Trade Classification}
-
-    \begin{block}{Purpose}
-        Trade classification identifies whether a
-        transaction was initiated by a buyer or a seller.
-    \end{block}
-
-    Let $\epsilon_i$ denote the inferred direction of
-    transaction $i$.
-
-    \[
-        \epsilon_i =
-        \begin{cases}
-            +1, & \text{Buyer-initiated transaction},\\
-            -1, & \text{Seller-initiated transaction}.
-        \end{cases}
-    \]
-
-    Trade direction is required to construct:
-
-    \begin{itemize}
-        \item Signed order flow.
-        \item Tick and volume imbalance bars.
-        \item Kyle's $\lambda$.
-        \item Trade-based order flow imbalance.
-    \end{itemize}
-
-\end{frame}
 
 
 % =========================================================
 % TRADE-BASED LIQUIDITY FEATURES
 % =========================================================
 
-\subsection{Trade-Based Liquidity Features}
 
-\begin{frame}{Trade-Based Liquidity Features}
+\begin{frame}{Empirical Methods}
 
-    \begin{block}{Market Liquidity}
 
-        The ability to execute transactions promptly,
-        at relatively low transaction costs, and without
-        substantially affecting the prevailing market price.
+    The ability to execute transactions promptly, at relatively low transaction costs, and without substantially affecting the prevailing market price.
 
-    \end{block}
+    \vspace{0.3cm}
 
-    Trading volume alone is insufficient to characterize
-    market liquidity.
+    Traders can use models to help measure liquidity, price impact, and order flow imbalances that can influence a trading decision.
 
-    \vspace{0.2cm}
-
-    \begin{table}
-        \centering
-        \small
-
-        \begin{tabular}{lp{0.58\textwidth}}
-            \hline
-            \textbf{Liquidity Feature}
-            & \textbf{Dimension Captured} \\
-            \hline
-
-            Kyle's $\lambda$
-            & Price sensitivity to signed order flow. \\[0.1cm]
-
-            Amihud Illiquidity
-            & Absolute return per unit of dollar volume. \\[0.1cm]
-
-            Roll Spread
-            & Implicit transaction costs. \\[0.1cm]
-
-            Order Flow Imbalance
-            & Direction and magnitude of trading pressure. \\
-
-            \hline
-        \end{tabular}
-
-    \end{table}
 
 \end{frame}
 
@@ -1145,13 +1076,10 @@
 % KYLE'S LAMBDA
 % =========================================================
 
-\subsection{Kyle's Lambda}
 
-\begin{frame}{Kyle's Lambda ($\lambda$)}
+\begin{frame}{Empirical Methods}
 
-    Kyle (1985) introduced a market microstructure model
-    in which market makers infer information about
-    fundamental asset value from aggregate order flow.
+    Kyle (1985) introduced a market microstructure model in which market makers infer information about fundamental asset value from aggregate order flow.
 
     \begin{block}{Aggregate Signed Order Flow}
 
@@ -1192,7 +1120,7 @@
 % KYLE LAMBDA INTERPRETATION
 % =========================================================
 
-\begin{frame}{Kyle's Lambda: Economic Interpretation}
+\begin{frame}{Empirical Methods}
 
     Market depth can therefore be expressed as:
 
@@ -1275,7 +1203,7 @@
 % AMIHUD ILLIQUIDITY
 % =========================================================
 
-\subsection{Amihud Illiquidity Ratio}
+\subsection{Empirical Methods}
 
 \begin{frame}{Amihud Illiquidity Ratio}
 
@@ -1315,7 +1243,7 @@
 % AMIHUD DERIVATION
 % =========================================================
 
-\begin{frame}{Amihud Illiquidity: Construction}
+\begin{frame}{Empirical Methods}
 
     For an individual trading interval, the Amihud
     illiquidity ratio is defined as:
@@ -1409,7 +1337,7 @@
 % ORDER FLOW IMBALANCE
 % =========================================================
 
-\subsection{Order Flow Imbalance}
+\subsection{Empirical Methods}
 
 \begin{frame}{Order Flow Imbalance (OFI)}
 
@@ -1452,7 +1380,7 @@
 % OFI INTERPRETATION
 % =========================================================
 
-\begin{frame}{Order Flow Imbalance: Interpretation}
+\begin{frame}{Empirical Methods}
 
     For intervals with positive classified
     trading volume:
@@ -1494,7 +1422,7 @@
 % RELATIONSHIP BETWEEN OFI AND KYLE LAMBDA
 % =========================================================
 
-\begin{frame}{Order Flow Imbalance and Kyle's Lambda}
+\begin{frame}{Empirical Methods}
 
     Recall that aggregate signed order flow is:
 
@@ -1543,7 +1471,7 @@
 % PRICE FORMATION AND LIQUIDITY
 % =========================================================
 
-\begin{frame}{Order Flow, Liquidity, and Price Formation}
+\begin{frame}{Empirical Methods}
 
     \[
         \Delta P_t
@@ -1587,11 +1515,8 @@
 
   \begin{figure}
      \centering
-    \includegraphics[width=\linewidth]{}
-  \caption{}
+    \includegraphics[width=0.7\linewidth]{pics/trade_impact.png}
   \end{figure}
-  
-
 
 \end{frame}
 
@@ -1620,41 +1545,6 @@
         \end{itemize}
 
     \end{block}
-
-\end{frame}
-
-
-% =========================================================
-% REFERENCES
-% =========================================================
-
-\begin{frame}{References}
-
-    \footnotesize
-
-    \begin{thebibliography}{9}
-
-        \bibitem{kyle1985}
-        Kyle, A. S. (1985).
-        Continuous Auctions and Insider Trading.
-        \textit{Econometrica},
-        53(6), 1315--1335.
-
-        \bibitem{amihud2002}
-        Amihud, Y. (2002).
-        Illiquidity and Stock Returns:
-        Cross-Section and Time-Series Effects.
-        \textit{Journal of Financial Markets},
-        5(1), 31--56.
-
-        \bibitem{roll1984}
-        Roll, R. (1984).
-        A Simple Implicit Measure of the Effective
-        Bid-Ask Spread in an Efficient Market.
-        \textit{Journal of Finance},
-        39(4), 1127--1139.
-
-    \end{thebibliography}
 
 \end{frame}
 
