@@ -96,7 +96,7 @@
 \vspace{1cm}
 
 \title[Lit Review]
-      {Price impact and the square-root law\\
+      {Project Presentation\\
       \large{\textit{}}}
 
 \author[Author] % (optional, use only with lots of authors)
@@ -106,7 +106,7 @@
 
 \institute[Stevens Institute] % (optional, but mostly needed)
 {
-  MGT 719: Research Design\\
+  FE 570: Market Micro Structure \& Trading Strategies\\
   Stevens Institute of Technology\\
 %System description details at \cite{w2020shift}}
 }
@@ -146,6 +146,25 @@
 \end{frame}
 }
 
+\begin{frame}
+  \centering
+  Data
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+% =========================================================
+% Data
+% =========================================================
+
+\begin{frame}{Data}
+
+  \textbf{Data}: Level 1 and 2 trades-and-quotes (TAQ) data from Apple Inc. from March 2nd to March 13th, 2020. Trade sessions start at 8:00 UTC. 
+
+\end{frame}
+
+
 
 
 % =========================================================
@@ -158,14 +177,27 @@
 
 \end{frame}
 
-% =========================================================
-% Data
-% =========================================================
+%%% -------------------------------------------------------
 
 \begin{frame}{Limit Order Book Analysis}
 
+\begin{figure}
+   \centering
+  \includegraphics[width=0.85\linewidth]{pics/aapl_summary.png}
+\caption{AAPL trading session for March 5th, 2020}
+\end{figure}
 
+\end{frame}
 
+%%% -------------------------------------------------------
+
+\begin{frame}{Limit Order Book Analysis}
+
+\begin{figure}
+   \centering
+  \includegraphics[width=0.85\linewidth]{pics/aapl_hour_trading.png}
+\caption{AAPL best bid and ask with resting depth, 13:00-14:00 ET}
+\end{figure}
 
 \end{frame}
 
@@ -191,12 +223,9 @@
     % }{}
 
     \begin{itemize}
-        \item Approximately 90\% of market events consist of
-        order additions and cancellations.
-        \item Most market activity involves quoting rather than
-        executing transactions.
-        \item Liquidity providers continuously update quotes
-        in response to changes in market conditions.
+        \item Approximately 90\% of market events consist of order additions and cancellations.
+        \item Most market activity involves quoting rather than executing transactions.
+        \item Liquidity providers continuously update quotes in response to changes in market conditions.
     \end{itemize}
 
 \end{frame}
@@ -1077,7 +1106,7 @@
 % =========================================================
 
 
-\begin{frame}{Empirical Methods}
+\begin{frame}[shrink=5]{Empirical Methods}
 
     Kyle (1985) introduced a market microstructure model in which market makers infer information about fundamental asset value from aggregate order flow.
 
@@ -1100,17 +1129,15 @@
         \item $\epsilon_{t,i}\in\{-1,+1\}$: trade direction.
     \end{itemize}
 
-    \begin{block}{Linear Price-Impact Model}
 
-        \[
-            \boxed{
-                \Delta P_t
-                =
-                \alpha+\lambda Q_t+u_t
-            }
-        \]
+      \[
+          \boxed{
+              \Delta P_t
+              =
+              \alpha+\lambda Q_t+u_t
+          }
+      \]
 
-    \end{block}
 
 \end{frame}
 
@@ -1290,6 +1317,34 @@
 
 \end{frame}
 
+\begin{frame}{Empirical Methods}
+
+    Dollar volume can be expressed in millions
+    of dollars:
+
+    \[
+        DV_t^{(M)}
+        =
+        \frac{DV_t}{10^6}
+    \]
+
+    Consequently, the scaled Amihud ratio becomes:
+
+    \[
+        \boxed{
+            ILLIQ_t^{(M)}
+            =
+            \frac{|r_t|}{DV_t^{(M)}}
+            =
+            10^6\frac{|r_t|}{DV_t}
+        }
+    \]
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
 
 % =========================================================
 % AMIHUD SCALING AND INTERPRETATION
@@ -1337,14 +1392,9 @@
 % ORDER FLOW IMBALANCE
 % =========================================================
 
-\subsection{Empirical Methods}
+\begin{frame}[shrink=5]{Empirical Methods}
 
-\begin{frame}{Order Flow Imbalance (OFI)}
-
-    While Kyle's $\lambda$ and the Amihud ratio
-    characterize price impact, order flow imbalance
-    measures the direction and magnitude of aggressive
-    trading activity.
+    While Kyle's $\lambda$ and the Amihud ratio characterize price impact, order flow imbalance measures the direction and magnitude of aggressive trading activity.
 
     \begin{block}{Buyer-Initiated Trading Volume}
 
@@ -1370,11 +1420,45 @@
 
     \end{block}
 
-    Trade directions are obtained from the
-    tick-rule classification procedure.
+    Trade directions are obtained from the tick-rule classification procedure.
 
 \end{frame}
 
+\begin{frame}[shrink=10]{Empirical Methods}
+
+    Normalized trade-based order flow imbalance is defined as:
+
+    \[
+        OFI_t
+        =
+        \frac{V_t^{+}-V_t^{-}}
+             {V_t^{+}+V_t^{-}}
+    \]
+
+    Aggregate signed order flow is given by:
+
+    \[
+        V_t^{+}-V_t^{-}
+        =
+        \sum_{i=1}^{N_t}
+        \epsilon_{t,i}V_{t,i}
+    \]
+
+    Substituting these expressions yields:
+
+    \[
+      OFI_t=\frac{
+          \displaystyle\sum_{i=1}^{N_t}
+          \epsilon_{t,i}V_{t,i}
+      }{
+          \displaystyle\sum_{i=1}^{N_t}V_{t,i},
+      },\quad -1\leq OFI_t\leq 1
+    \]
+
+    \[
+    \]
+
+\end{frame}
 
 % =========================================================
 % OFI INTERPRETATION
@@ -1382,8 +1466,7 @@
 
 \begin{frame}{Empirical Methods}
 
-    For intervals with positive classified
-    trading volume:
+    For intervals with positive classified trading volume:
 
     \[
         OFI_t =
@@ -1394,28 +1477,47 @@
         \end{cases}
     \]
 
-    \begin{exampleblock}{Example}
-
-        Suppose buyer-initiated trading volume is
-        600 shares and seller-initiated trading
-        volume is 400 shares.
-
-        \[
-            OFI_t
-            =
-            \frac{600-400}{600+400}
-            =
-            0.20
-        \]
-
-        The positive value indicates that
-        buyer-initiated trading volume exceeds
-        seller-initiated trading volume.
-
-    \end{exampleblock}
+    A positive value indicates that buyer-initiated trading volume exceeds seller-initiated trading volume.
 
 
 \end{frame}
+
+\begin{frame}{Empirical Methods}
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=\linewidth]{pics/ofi_predict.png}
+  \caption{Order-flow imbalance and next-bucket return over 1m, AAPL}
+  \end{figure}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Empirical Methods}
+
+  \begin{figure}
+     \centering
+    \includegraphics[width=\linewidth]{pics/ofi_predict_5_mins.png}
+    \caption{Order-flow imbalance against the following 5m midpoint return (10 day session)}
+  \end{figure}
+
+\end{frame}
+
+%%% -------------------------------------------------------
+
+\begin{frame}{Empirical Methods}
+
+\begin{figure}
+     \centering
+    \includegraphics[width=0.66\linewidth]{pics/dist_exec_returns.png}
+    \caption{Midpoint and executable markouts for 4 horizons}
+  \end{figure}
+
+
+\end{frame}
+
+%%% -------------------------------------------------------
 
 
 % =========================================================
